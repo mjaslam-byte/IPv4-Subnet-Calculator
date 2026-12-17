@@ -1,34 +1,38 @@
-IPv4 Subnet Calculator
 
-Project Description
+# IPv4 Subnet Calculator
 
-A simple web-based IPv4 Subnet Calculator developed using HTML, CSS, and JavaScript.
+## Project Overview
+A beginner-friendly networking project that
+calculates IPv4 subnet information.
 
-This project calculates subnet information based on an IPv4 address and CIDR prefix.
+## Features
+- IP Address Validation
+- Subnet Mask Calculation
+- Network Address
+- Broadcast Address
+- First and Last Usable IP
+- Usable Host Calculation
 
-Features
-
-- IPv4 Address Input
-- CIDR Prefix Input
-- Network Address Calculation
-- Broadcast Address Calculation
-- First Host Address
-- Last Host Address
-- Total Number of Hosts
-- Simple User Interface
-
-Technologies Used
-
+## Technologies Used
 - HTML
 - CSS
 - JavaScript
 
-Project Purpose
+## Example Input
+IP Address: 192.168.1.10
+CIDR: 24
 
-This project was created to improve my practical knowledge of Networking, IPv4 addressing, and subnetting.
+## Expected Output
+Subnet Mask: 255.255.255.0
+Network Address: 192.168.1.0
+Broadcast Address: 192.168.1.255
+First IP: 192.168.1.1
+Last IP: 192.168.1.254
+Usable Hosts: 254
 
-Developer
-
-Mohamed Javith Aslam
-
-GitHub: mjaslam-byte
+## Learning Outcomes
+- IPv4 Addressing
+- Subnetting
+- CIDR Notation
+- Network Fundamentals
+- Basic Web Development
