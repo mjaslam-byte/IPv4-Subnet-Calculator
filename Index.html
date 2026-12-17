@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPv4 Subnet Calculator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2f7;
+  padding: 20px;
+}
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+}
+h2 { color: #174ea6; }
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 9px 0;
+  box-sizing: border-box;
+}
+button {
+  background: #174ea6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+#result {
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>IPv4 Subnet Calculator</h2>
+<p>Enter IP address and CIDR prefix.</p>
+
+<input id="ip" placeholder="Example: 192.168.1.10">
+<input id="cidr" type="number" min="0" max="32"
+placeholder="CIDR (Example: 24)">
+
+<button onclick="calculate()">Calculate</button>
+<div id="result"></div>
+</div>
+
+<script>
+function calculate() {
+  const ip = document.getElementById("ip").value.trim();
+  const prefix = Number(document.getElementById("cidr").value);
+  const result = document.getElementById("result");
+
+  const parts = ip.split(".").map(Number);
+
+  if (parts.length !== 4 ||
+      parts.some((n, i) =>
+        !/^\d+$/.test(ip.split(".")[i]) ||
+        n < 0 || n > 255) ||
+      document.getElementById("cidr").value === "" ||
+      prefix < 0 || prefix > 32 ||
+      !Number.isInteger(prefix)) {
+    result.innerHTML = "Invalid IP address or CIDR!";
+    return;
+  }
+
+  const num = parts.reduce((a, b) => a * 256 + b, 0);
+  const block = Math.pow(2, 32 - prefix);
+  const network = Math.floor(num / block) * block;
+  const broadcast = network + block - 1;
+
+  function toIP(n) {
+    return [
+      Math.floor(n / 16777216) % 256,
+      Math.floor(n / 65536) % 256,
+      Math.floor(n / 256) % 256,
+      n % 256
+    ].join(".");
+  }
+
+  const mask = prefix === 0 ? 0 :
+    (0xFFFFFFFF << (32 - prefix)) >>> 0;
+
+  const usable = prefix <= 30 ? block - 2 :
+    prefix === 31 ? 2 : 1;
+
+  result.innerHTML = `
+    <h3>Network Results</h3>
+    IP Address: ${ip}<br>
+    Subnet Mask: ${toIP(mask)}<br>
+    Network Address: ${toIP(network)}<br>
+    Broadcast Address: ${toIP(broadcast)}<br>
+    First IP: ${prefix <= 30 ? toIP(network + 1) : "N/A"}<br>
+    Last IP: ${prefix <= 30 ? toIP(broadcast - 1) : "N/A"}<br>
+    Usable Hosts: ${usable}
+  `;
+}
+</script>
+</body>
+</html>
